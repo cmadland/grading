@@ -1,7 +1,21 @@
 ---
-title: "grading"
+format: dashboard
+scrolling: true
+title: "Data"
 ---
 
-This is a Quarto website.
+```{r}
+#| label: packages
+library(tidyverse)
+library(DT)
+```
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+```{r}
+#| label: load-data
+
+grade_data <- read.csv("_data/sample_gradebook.csv") |>
+  select(1:16) |> 
+  slice(-101)
+
+datatable(grade_data)
+```

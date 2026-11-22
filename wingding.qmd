@@ -3,6 +3,7 @@ title: "Sample Quiz"
 format: revealjs
 date: 2026-10-30
 date-modified: today
+theme: dracula
 ---
 
 ## 

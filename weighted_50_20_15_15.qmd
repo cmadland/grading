@@ -1,0 +1,171 @@
+---
+format: dashboard
+scrolling: true
+title: "Weighted A"
+---
+
+
+```{r}
+library(tidyverse)
+```
+
+```{r}
+#| label: load-data
+
+grade_data <- read.csv("_data/sample_gradebook.csv") |>
+  select(1:16) |> 
+  slice(-101)
+```
+
+### Weightings
+
+Assignments - 50  
+Papers - 20  
+Midterm - 15  
+Final - 15  
+
+```{r}
+student_means <- grade_data |>
+  mutate(
+    assignment_avg = rowMeans(
+      pick(Assignment1:Assignment10),
+      na.rm = TRUE
+    ),
+    paper_avg = rowMeans(
+      pick(paper1:paper2),
+      na.rm = TRUE
+    ),
+    weighted_grade = assignment_avg *
+      0.50 +
+      paper_avg * 0.20 +
+      midterm * 0.15 +
+      final * 0.15
+  ) |>
+  select(Student, weighted_grade)
+
+class_avg <- mean(student_means$weighted_grade, na.rm = TRUE)
+
+student_means <- student_means |>
+  mutate(
+    difference = weighted_grade - class_avg
+  )
+```
+
+## Row
+
+
+```{r}
+library(plotly)
+
+class_avg <- mean(student_means$weighted_grade, na.rm = TRUE)
+
+p <- student_means |>
+  arrange(weighted_grade) |>
+  mutate(student_id = row_number()) |>
+  ggplot(
+    aes(
+      x = reorder(student_id, weighted_grade),
+      y = weighted_grade,
+      fill = weighted_grade - class_avg,
+      text = paste0(
+        "Student: ", Student,
+        "<br>Weighted Grade: ", round(weighted_grade, 1), "%",
+        "<br>Difference from Average: ",
+        sprintf("%+.1f", weighted_grade - class_avg),
+        "%"
+      )
+    )
+  ) +
+  geom_col() +
+  geom_hline(
+    yintercept = class_avg,
+    colour = "black",
+    linewidth = 1,
+    linetype = "dashed"
+  ) +
+  coord_flip() +
+  scale_fill_viridis_c(
+    option = "cividis",
+    guide = "none"
+  ) +
+  labs(
+    title = "Weighted Course Grade by Student",
+    subtitle = paste(
+      "Class average:",
+      round(class_avg, 1),
+      "%"
+    ),
+    x = NULL,
+    y = "Weighted Grade (%)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank()
+  )
+
+ggplotly(
+  p,
+  tooltip = "text"
+)
+
+```
+
+## Row
+
+
+```{r}
+library(plotly)
+
+p <- student_means |>
+  arrange(difference) |>
+  mutate(student_id = row_number()) |>
+  ggplot(
+    aes(
+      x = reorder(student_id, difference),
+      y = difference,
+      fill = difference,
+      text = paste(
+        "Student:",
+        Student,
+        "<br>Difference:",
+        round(difference, 1),
+        "points"
+      )
+    )
+  ) +
+  geom_col() +
+  geom_hline(
+    yintercept = 0,
+    colour = "black",
+    linewidth = 1
+  ) +
+  coord_flip() +
+  scale_fill_gradient2(
+    low = "#440154",
+    mid = "#21908C",
+    high = "#FDE725",
+    midpoint = 0,
+    guide = "none"
+  ) +
+  labs(
+    title = "Student Performance Relative to Class Average",
+    subtitle = paste(
+      "Class Average =",
+      round(class_avg, 1),
+      "%"
+    ),
+    x = NULL,
+    y = "Points Above/Below Average"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank()
+  )
+
+ggplotly(
+  p,
+  tooltip = "text"
+)
+```

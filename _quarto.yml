@@ -6,13 +6,17 @@ website:
   navbar:
     left:
       - href: index.qmd
-        text: Home
-      - about.qmd
+        text: Raw Data
+      - trends.qmd        
+      - dataviz.qmd
+      - weighted_50_20_15_15.qmd
+      - weighted_30_20_20_30.qmd
+      - wingding.qmd
 
 format:
   html:
     theme:
-      - cosmo
+      - sketchy
       - brand
     css: styles.css
     toc: true

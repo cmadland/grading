@@ -1,0 +1,198 @@
+---
+format: dashboard
+scrolling: true
+title: "DataViz"
+---
+
+```{r}
+#| label: packages
+library(tidyverse)
+library(DT)
+```
+
+```{r}
+#| label: load-data
+
+grade_data <- read.csv("_data/sample_gradebook.csv") |>
+  select(1:16) |> 
+  slice(-101)
+
+```
+
+## row
+
+```{r}
+grades_long <- grade_data |>
+select(
+Student,
+Assignment1:Assignment10,
+paper1,
+paper2,
+midterm,
+final
+) |>
+pivot_longer(
+-Student,
+names_to = "Assessment",
+values_to = "Grade"
+) |>
+mutate(
+Assessment = factor(
+Assessment,
+levels = c(
+paste0("Assignment", 1:10),
+"paper1",
+"paper2",
+"midterm",
+"final"
+)
+)
+)
+
+ggplot(grades_long, aes(x = Assessment, y = fct_rev(Student), fill = Grade)) +
+  geom_tile(color = "white", linewidth = 0.1) +
+  scale_fill_viridis_c(
+    option = "viridis",
+    limits = c(0, 100),
+    direction = -1
+  ) +
+  labs(
+    title = "Grade Heatmap",
+    x = NULL,
+    y = NULL
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+```
+
+## Row
+
+
+```{r}
+grades_long |>
+  ggplot(aes(x = Assessment, y = Grade)) +
+  geom_violin(fill = "#56B4E9", alpha = .6) +
+  geom_boxplot(width = .15, outlier.alpha = .4) +
+  coord_flip() +
+  labs(
+    title = "Grade Distribution by Assessment",
+    x = NULL,
+    y = "Grade (%)"
+  ) +
+  theme_minimal()
+```
+
+## row
+
+
+```{r}
+grades_long |>
+  group_by(Assessment) |>
+  summarise(
+    mean_grade = mean(Grade, na.rm = TRUE),
+    sd = sd(Grade, na.rm = TRUE)
+  ) |>
+  ggplot(aes(
+    x = reorder(Assessment, mean_grade),
+    y = mean_grade
+  )) +
+  geom_col(fill = "#0072B2") +
+  geom_errorbar(
+    aes(
+      ymin = mean_grade - sd,
+      ymax = mean_grade + sd
+    ),
+    width = .2
+  ) +
+  coord_flip() +
+  labs(
+    title = "Mean Grade by Assessment",
+    x = NULL,
+    y = "Mean Grade (%)"
+  ) +
+  theme_minimal()
+```
+
+
+
+## Row
+
+
+```{r}
+student_means <- grade_data |>
+  mutate(
+    mean_grade = rowMeans(
+      across(2:16),
+      na.rm = TRUE
+    )
+  ) |>
+  select(Student, mean_grade)
+
+```
+
+## row
+
+
+```{r}
+library(plotly)
+
+class_avg <- mean(student_means$mean_grade, na.rm = TRUE)
+
+p <- student_means |>
+  arrange(mean_grade) |>
+  mutate(student_id = row_number()) |>
+  ggplot(
+    aes(
+      x = reorder(student_id, mean_grade),
+      y = mean_grade,
+      text = paste0(
+        "Student: ",
+        Student,
+        "<br>Mean Grade: ",
+        round(mean_grade, 1),
+        "%",
+        "<br>Difference from Average: ",
+        sprintf("%+.1f", mean_grade - class_avg),
+        "%"
+      )
+    )
+  ) +
+  geom_col(
+    aes(fill = mean_grade - class_avg)
+  ) +
+  geom_hline(
+    yintercept = class_avg,
+    colour = "black",
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  coord_flip() +
+  scale_fill_viridis_c(
+    option = "cividis",
+    guide = "none"
+  ) +
+  labs(
+    title = "Mean Grade by Student",
+    subtitle = paste(
+      "Class average:",
+      round(class_avg, 1),
+      "%"
+    ),
+    x = NULL,
+    y = "Mean Grade (%)"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank()
+  )
+
+ggplotly(
+  p,
+  tooltip = "text"
+)
+```

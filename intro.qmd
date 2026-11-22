@@ -6,7 +6,7 @@ date-modified: last-modified
 categories: [edci336]
 image: "north-glenmore-bike.jpeg"
 image-alt: "Image of my Surly Straggler bike leaning against a rock overlooking a pastoral valley farmland scene. If you squint, you can see UBCO in the top right corner."
-bibliography: ../../refs.bib
+bibliography: refs.bib
 execute: 
   freeze: false
 # draft: true
@@ -17,7 +17,7 @@ execute:
 
 ## Overview {.unnumbered}
 
-This week, we will explore the nature of technology integrated assessment. In any formal learning environment, and many informal learning environments, there is a requirement for the instructor to engage in some sort of assessment of how well the learners are achieving the outcomes intended in the course design. Typically, this has happened with the assignment of a grade in a percentage or letter format, and usually accompanied by a significant amount of feedback from the instructor. In order to do this, the instructor needs to come to know what the learner knows, can do, or has become in relation to the outcomes. Assessing a learner's knowledge or ability in relation to a learning outcome is a key component of the process of certifying that a learner has achieved a certain level of proficiency. `Knowledge of results` occurs when an instructor or learner have identified a gap between what the learner is currently able to do and what they should be able to do in light of the course or program learning outcomes. `Feedback` occurs when information about how to close that gap is identified and the learner has the opportunity to improve their performance.
+In any formal learning environment, and many informal learning environments, there is a requirement for the instructor to engage in some sort of assessment of how well the learners are achieving the outcomes intended in the course design. Typically, this has happened with the assignment of a grade in a percentage or letter format, and usually accompanied by a significant amount of feedback from the instructor. In order to do this, the instructor needs to come to know what the learner knows, can do, or has become in relation to the outcomes. Assessing a learner's knowledge or ability in relation to a learning outcome is a key component of the process of certifying that a learner has achieved a certain level of proficiency. `Knowledge of results` occurs when an instructor or learner have identified a gap between what the learner is currently able to do and what they should be able to do in light of the course or program learning outcomes. `Feedback` occurs when information about how to close that gap is identified and the learner has the opportunity to improve their performance.
 
 ### Topics {.unnumbered}
 
