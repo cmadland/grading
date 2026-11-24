@@ -19,10 +19,10 @@ grade_data <- read.csv("_data/sample_gradebook.csv") |>
 
 ### Weightings
 
-Assignments - 30  
-Papers - 20  
-Midterm - 20  
-Final - 30
+Assignments - 30%  
+Papers - 20%  
+Midterm - 20%  
+Final - 30%
 
 ```{r}
 student_means <- grade_data |>

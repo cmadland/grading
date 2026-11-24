@@ -2,7 +2,7 @@ project:
   type: website
 
 website:
-  title: "grading"
+  title: "Calculating Percentage Grades"
   navbar:
     left:
       - href: index.qmd
@@ -16,7 +16,7 @@ website:
 format:
   html:
     theme:
-      - sketchy
+      - lux
       - brand
     css: styles.css
     toc: true
