@@ -17,6 +17,24 @@ grade_data <- read.csv("_data/sample_gradebook.csv") |>
   select(1:16) |> 
   slice(-101)
 ```
+
+The plot on this page is a mess. Each student's trajectory through the course is plotted as a line, wiht the mean score for each assessment highlighted in black.
+
+You can click on any student's grade and see their trajectory for the course. Double click on an empty space on the plot to reset it.
+
+You can also compare more students by selecting a different Brush colour and choosing another item.
+
+If you double click on a student in the legend, you can isolate their trace as well.
+
+
+::: {.callout}
+
+Does this view change your perception of the grade data?
+
+
+
+:::
+
 ```{r}
 library(tidyverse)
 library(plotly)

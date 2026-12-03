@@ -10,6 +10,21 @@ library(tidyverse)
 library(DT)
 ```
 
+The following table displays synthetic grade data representing the scores of 100 learners on 15 tasks. There are 11 assignments, 2 papers, a midterm, and a final exam. Scores are reported as percentage grades.
+
+You can sort each column and search for particular grades or students.
+
+
+::: {.callout}
+
+What do you notice?  
+What do you wonder?  
+How would you determine a final grade for each student?
+
+
+
+:::
+
 ```{r}
 #| label: load-data
 

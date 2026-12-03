@@ -19,10 +19,14 @@ grade_data <- read.csv("_data/sample_gradebook.csv") |>
 
 ### Weightings
 
+In this calculation, the weights are as follows:
+
 Assignments - 30%  
 Papers - 20%  
 Midterm - 20%  
 Final - 30%
+
+Notice what happens to different students when we calculate the weights differently, this time emphasizing the exams over assignments.
 
 ```{r}
 student_means <- grade_data |>

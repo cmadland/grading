@@ -19,10 +19,21 @@ grade_data <- read.csv("_data/sample_gradebook.csv") |>
 
 ### Weightings
 
+Changing the weights of the different categories of assessment tasks benefits some students and costs others. Here, we decide to emphasize assignment work over formal exams.
+
 Assignments - 50%  
 Papers - 20%  
 Midterm - 15%  
 Final - 15%  
+
+
+
+
+These decisions impact student success in terms of accessing or maintaining scholarships, getting into grad school, and complying with student loan regulations. Since money is attached, this means that the decisions we make about how to weight student performance impacts students' ability to pay rent, buy groceries, and pay utilities.
+
+
+
+
 
 ```{r}
 student_means <- grade_data |>

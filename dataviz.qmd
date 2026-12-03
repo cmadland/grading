@@ -19,6 +19,17 @@ grade_data <- read.csv("_data/sample_gradebook.csv") |>
 
 ```
 
+These plots show still different views of the data. 
+
+
+::: {.callout-important}
+
+Make sure you scroll to the bottom and peek at the plot showing each student's mean score for all assessment tasks.
+
+What to percentage grades based on mean scores hide?
+
+:::
+
 ## row
 
 ```{r}

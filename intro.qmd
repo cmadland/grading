@@ -3,7 +3,7 @@ title: "Technology-Integrated Assessment"
 author: "Colin Madland"
 date: "2026-10-30"
 date-modified: last-modified
-categories: [edci336]
+categories: [assessment]
 image: "north-glenmore-bike.jpeg"
 image-alt: "Image of my Surly Straggler bike leaning against a rock overlooking a pastoral valley farmland scene. If you squint, you can see UBCO in the top right corner."
 bibliography: refs.bib
